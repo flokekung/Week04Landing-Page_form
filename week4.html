@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ศูนย์แจ้งปัญหาและบริการหลังการขาย - SmartHome Electric</title>
+    <style>
+        /* ตกแต่งพื้นหลังและฟอนต์หลัก */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* การใช้ ID สำหรับส่วนหัวเว็บ */
+        #header {
+            background: linear-gradient(135deg, #0052cc, #007bff);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #header h1 {
+            margin: 0;
+            font-size: 36px;
+        }
+
+        #header p {
+            margin-top: 10px;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* การใช้ Class สำหรับกล่องเนื้อหาหลัก */
+        .container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            color: #0052cc;
+            border-left: 5px solid #007bff;
+            padding-left: 12px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 22px;
+        }
+
+        /* ตกแต่งฟอร์ม */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+            color: #444;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .form-control:focus {
+            border-color: #007bff;
+            outline: none;
+        }
+
+        /* ตกแต่ง Check List */
+        .checkbox-group {
+            background-color: #f8fafc;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .checkbox-item {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        /* ตกแต่งปุ่ม Submit */
+        .btn-submit {
+            background-color: #0052cc;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #003d99;
+        }
+
+        /* ตกแต่งตาราง (Table) */
+        .service-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .service-table th, .service-table td {
+            border: 1px solid #dee2e6;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .service-table th {
+            background-color: #0052cc;
+            color: white;
+        }
+
+        .service-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+
+        /* การใช้ ID สำหรับส่วนแผนที่ iframe */
+        #map-section iframe {
+            width: 100%;
+            height: 300px;
+            border: 0;
+            border-radius: 8px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ส่วนหัว Landing Page (ใช้ div และ id) -->
+    <div id="header">
+        <h1>SmartHome Electric</h1>
+        <p>ศูนย์บริการหลังการขายและแจ้งปัญหาเครื่องใช้ไฟฟ้าออนไลน์</p>
+    </div>
+
+    <div class="container">
+
+        <!-- ส่วนที่ 1: ฟอร์มแจ้งปัญหา (ใช้ form, checkbox, textarea, button) -->
+        <div class="card" id="report-form">
+            <h2 class="section-title">แบบฟอร์มแจ้งปัญหาสินค้า</h2>
+            
+            <!-- ส่งข้อมูลเข้าอีเมล benjiefon269@gmail.com -->
+            <form action="https://formsubmit.co/benjiefon269@gmail.com" method="POST">
+                
+                <div class="form-group">
+                    <label for="fullname">ชื่อ-นามสกุล:</label>
+                    <input type="text" id="fullname" name="ชื่อ-นามสกุล" class="form-control" placeholder="กรอกชื่อ-นามสกุลของคุณ" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">เบอร์โทรศัพท์:</label>
+                    <input type="tel" id="phone" name="เบอร์โทรศัพท์" class="form-control" placeholder="เช่น 081-234-5678" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">อีเมลติดต่อกลับ:</label>
+                    <input type="email" id="email" name="อีเมล" class="form-control" placeholder="example@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>เลือกสินค้าที่พบปัญหา (เลือกได้มากกว่า 1 รายการ):</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="สินค้าที่แจ้ง" value="หม้ออบลมร้อน"> 1. หม้ออบลมร้อน
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="สินค้าที่แจ้ง" value="เตาแม่เหล็กไฟฟ้า"> 2. เตาแม่เหล็กไฟฟ้า
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="สินค้าที่แจ้ง" value="กะทะปิ้งย่าง"> 3. กะทะปิ้งย่าง
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="problem">รายละเอียดปัญหาที่พบ:</label>
+                    <textarea id="problem" name="รายละเอียดปัญหา" rows="5" class="form-control" placeholder="ระบุอาการเสีย หรือปัญหาการใช้งานที่พบ..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">ส่งข้อมูลแจ้งปัญหา (Submit)</button>
+            </form>
+        </div>
+
+        <!-- ส่วนที่ 2: ตารางข้อมูลการรับประกันและเวลาทำการ (ใช้ table) -->
+        <div class="card">
+            <h2 class="section-title">ระยะเวลารับประกันและระยะเวลาซ่อม</h2>
+            <table class="service-table">
+                <tr>
+                    <th>รายการสินค้า</th>
+                    <th>ระยะเวลารับประกัน</th>
+                    <th>ระยะเวลาตรวจเช็ก/ซ่อม</th>
+                </tr>
+                <tr>
+                    <td>หม้ออบลมร้อน</td>
+                    <td>1 ปี</td>
+                    <td>3 - 5 วันทำการ</td>
+                </tr>
+                <tr>
+                    <td>เตาแม่เหล็กไฟฟ้า</td>
+                    <td>2 ปี</td>
+                    <td>5 - 7 วันทำการ</td>
+                </tr>
+                <tr>
+                    <td>กะทะปิ้งย่าง</td>
+                    <td>1 ปี</td>
+                    <td>3 - 5 วันทำการ</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ส่วนที่ 3: แผนที่ร้าน (ใช้ iframe) -->
+        <div class="card" id="map-section">
+            <h2 class="section-title">ที่ตั้งศูนย์บริการ</h2>
+            <p>ลูกค้าสามารถนำเครื่องใช้ไฟฟ้ามาส่งซ่อมด้วยตนเองได้ที่หน้าร้าน หรือติดต่อสอบถามเส้นทางตามแผนที่ด้านล่าง</p>
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3826.768652697455!2d102.833015!3d16.432193!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31228a27b4b7b3e1%3A0x302b54113604480!2z4LiC4Lit4LiZ4LmB4LiB4LmI4LiZ!5e0!3m2!1sth!2sth!4v1700000000000!5m2!1sth!2sth" 
+                allowfullscreen="" 
+                loading="lazy">
+            </iframe>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        © 2026 SmartHome Electric | จัดทำโดย นายนพณัฐ เจติโคตร
+    </div>
+
+</body>
+</html>
